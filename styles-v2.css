@@ -1137,6 +1137,9 @@ h1, h2, h3, h4, h5, h6, p { margin: 0; }
   min-height: 2.6em;
 }
 .hero-banner__break { display: none; }
+/* "Kabel – XDM10" never splits: no lone "XDM10" widow and no line that
+   starts with the dash, at any width. */
+.hero-banner__nowrap { white-space: nowrap; }
 @media (min-width: 1801px) {
   .hero-banner__title { max-width: none; }
   .hero-banner__break { display: initial; }
@@ -1186,7 +1189,7 @@ h1, h2, h3, h4, h5, h6, p { margin: 0; }
   font-size: var(--text-body);
   line-height: 1.75;
   color: rgba(255, 255, 255, 0.85);
-  max-width: 80ch;
+  max-width: 66ch;               /* ≈ 75 characters per line — readable measure */
   min-height: 3.5em;
 }
 
@@ -1201,7 +1204,7 @@ h1, h2, h3, h4, h5, h6, p { margin: 0; }
      + legal note on one baseline — reads as one unit with the buttons
      instead of a stray line floating in the gap. */
   max-width: 720px;              /* = .hero-banner__ctas */
-  padding-top: var(--sp-5);
+  padding-top: var(--sp-3);      /* 12 — the "Im Bild" caption opens the row */
   border-top: 1px solid rgba(255, 255, 255, 0.16);
   display: flex;
   flex-wrap: wrap;
@@ -1209,12 +1212,28 @@ h1, h2, h3, h4, h5, h6, p { margin: 0; }
   column-gap: var(--sp-4);
   row-gap: var(--sp-1);
 }
+/* "Im Bild: …" — names the pictured variant the price belongs to (the
+   headline speaks about the whole XDM10 family). Own line directly under
+   the hairline, left edge = price edge, so it reads as the caption of the
+   price row: product → price. Same quiet voice as the tax note (14px,
+   regular, graphite-300 ≈ 14:1 on the banner); the amount stays the
+   focal number. */
+.hero-banner__pictured {
+  flex-basis: 100%;
+  /* No intrinsic width: the caption must not widen the shrink-to-fit copy
+     column (on tablet that would stretch the CTA row into the reddot). */
+  contain: inline-size;
+  margin: 0;
+  font-size: var(--text-body-sm);
+  line-height: 1.5;
+  color: var(--graphite-300);
+}
 .hero-banner__price {
   margin: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 0.375rem;
+  gap: var(--sp-2);
   line-height: 1.2;
   color: var(--white);
 }
@@ -1332,7 +1351,12 @@ h1, h2, h3, h4, h5, h6, p { margin: 0; }
    product image scales down */
 @media (max-width: 1280px) {
   .hero-banner__stage { left: 60%; }
-  .hero-banner__copy { max-width: 620px; }
+  /* 620 max, but always ≥32px clear of the device: the poster is a fixed
+     629px wide (105% of the 540 hero) and right-aligned to the container
+     edge, so the device's left edge sits at ≈ 100vw − 4vw − 377px. Below
+     ~1135px this narrows the column instead of running body + CTAs over
+     the device (at 1024 they overlapped it by ~70px). */
+  .hero-banner__copy { max-width: min(620px, calc(92vw - 424px)); }
 }
 
 /* Mobile only: stack copy above product. Tablet (768–1023) keeps
@@ -1341,7 +1365,10 @@ h1, h2, h3, h4, h5, h6, p { margin: 0; }
   .hero-banner {
     min-height: auto;
     flex-direction: column;
-    padding-block: var(--sp-10);
+    /* No top padding: the photo band starts right under the header (its
+       top edge is near-black anyway), which pulls the price up into the
+       first screen. */
+    padding-block: 0 var(--sp-10);
   }
   /* Hide both decorative pseudos on mobile — the floor reflection
      would bleed into the body text area, and the bottom hairline
@@ -1352,7 +1379,7 @@ h1, h2, h3, h4, h5, h6, p { margin: 0; }
     position: relative;
     left: 0;
     width: 100%;
-    height: 360px;
+    height: 300px;
     order: -1;
     /* Clip any image overflow (including the webkit box-reflect)
        so nothing bleeds beneath the stage on mobile. */
@@ -1372,7 +1399,7 @@ h1, h2, h3, h4, h5, h6, p { margin: 0; }
     margin-top: var(--sp-5);
   }
   .hero-banner__ctas { grid-template-columns: 1fr; max-width: none; }
-  .hero-banner__offer { max-width: none; }
+  .hero-banner__offer { max-width: none; margin-top: var(--sp-6); }
   .hero-banner__poster {
     height: 100%;
     width: 100%;
@@ -1381,11 +1408,15 @@ h1, h2, h3, h4, h5, h6, p { margin: 0; }
        bottom of the source reads with the same visual weight as the
        spotlight glow above the device. */
     object-fit: cover;
-    object-position: center 35%;
+    /* 300px band crops ~50px of the photo; 15% keeps equal air above
+       the device and below its base. */
+    object-position: center 15%;
     mix-blend-mode: normal;
     filter: none;
-    -webkit-mask-image: none;
-    mask-image: none;
+    /* Fade the lit floor into the banner black — no hard seam where the
+       photo band ends above the headline. */
+    -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent);
+    mask-image: linear-gradient(to bottom, #000 80%, transparent);
     /* Disable the desktop webkit mirror reflection — it doubles the
        device beneath the poster on mobile. */
     -webkit-box-reflect: none;
@@ -2884,11 +2915,22 @@ h1, h2, h3, h4, h5, h6, p { margin: 0; }
     transform: translateX(25%);
     object-position: right center;
   }
-  .hero-banner__copy { max-width: 560px; }
+  /* Copy column has an explicit width (it used to shrink to the CTA
+     buttons' content, ~444px): 560 max, but always 24px clear of the
+     reddot label, whose left edge is 100vw − 15 − 272px below 875px and
+     100vw − 15 − 16vw − 132px above (see .hero-banner__reddot below).
+     → 426px at 768, 505 at 850, 560 from ~915. Hairline + CTA row fill
+     the column, so all three edges always match. */
+  .hero-banner__copy {
+    width: min(560px, calc(96vw - 311px), calc(80vw - 171px));
+    max-width: none;
+  }
   .hero-banner__title { max-width: 30ch; font-size: clamp(1.5rem, 2.6vw, 1.875rem); }
   .hero-banner__body { max-width: 56ch; font-size: var(--text-body-sm); }
-  .hero-banner__ctas { max-width: 560px; }
-  .hero-banner__offer { max-width: 560px; }
+  .hero-banner__ctas { max-width: none; }
+  .hero-banner__offer { max-width: none; }
+  /* Tighter side padding so two buttons fit the 426px column at 768. */
+  .hero-banner__cta { padding-inline: var(--sp-4); }
   /* Reddot award — sized to read as a credibility anchor without
      competing with the device. Inset slightly so the badge text
      ("reddot winner 2026") isn't clipped at the viewport edge. */
