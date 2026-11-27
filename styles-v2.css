@@ -1254,6 +1254,9 @@ h1, h2, h3, h4, h5, h6, p { margin: 0; }
 .hero-banner__stars-full { fill: #F5C25A; }   /* same gold as the page's review stars */
 .hero-banner__rating-score { font-weight: 700; }
 .hero-banner__rating-count { color: var(--graphite-300); }
+/* Rating hidden for now — markup kept in index.html; delete this rule
+   to show it again. */
+.hero-banner .hero-banner__rating { display: none; }
 
 /* Original price, struck through, after the sale price (as on the PDP) */
 .hero-banner__price-was {
