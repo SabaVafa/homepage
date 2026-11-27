@@ -222,12 +222,32 @@
       Die XDM10 Video-Türsprechanlage nutzt die vorhandene Verkabelung, um alte Klingel- oder Sprechanlagen ohne neue Kabel in ein modernes System mit App-Anbindung zu verwandeln. Die ideale Lösung zum einfachen Austausch bestehender Türsprechanlagen.
     </p>
     <div class="hero-banner__offer">
-      <p class="hero-banner__pictured">Im Bild: XDM10 Maxior, 1&nbsp;Klingeltaster</p>
-      <p class="hero-banner__price">
+      <p class="hero-banner__pictured">Im Bild · XDM10 Maxior, 1&nbsp;Klingeltaster</p>
+      <p class="hero-banner__price" id="heroPrice" data-sale-end="2026-11-30T23:59:59+01:00" data-regular="899,00&nbsp;€">
         <span class="hero-banner__price-from">ab</span>
         <strong class="hero-banner__price-amount">764,15&nbsp;€</strong>
         <s class="hero-banner__price-was"><span class="hero-banner__vh">statt </span>899,00&nbsp;€</s>
       </p>
+      <script>
+        // Black November ends 30.11.2026 23:59:59 (German time): switch back
+        // to the regular price and drop the struck price — on load after the
+        // deadline, or live if the page is open when it passes. Runs before
+        // first paint so an expired sale price is never shown.
+        (function () {
+          var p = document.getElementById('heroPrice');
+          if (!p) return;
+          var end = Date.parse(p.getAttribute('data-sale-end'));
+          if (isNaN(end)) return;
+          function endSale() {
+            p.querySelector('.hero-banner__price-amount').innerHTML = p.getAttribute('data-regular');
+            var was = p.querySelector('.hero-banner__price-was');
+            if (was) was.remove();
+          }
+          var left = end - Date.now();
+          if (left <= 0) endSale();
+          else if (left < 2147483647) setTimeout(endSale, left + 1000);
+        })();
+      </script>
       <p class="hero-banner__price-note">inkl. 19%&nbsp;USt., zzgl. Versand</p>
     </div>
     <div class="hero-banner__ctas">
@@ -631,7 +651,7 @@
       </figure>
       <div class="about-bridge__copy">
         <p class="eyebrow">Über Metzler</p>
-        <h2 class="section-title">Mehr als ein Shop – <br class="about-bridge__break" />ein Familienunternehmen seit 2013</h2>
+        <h2 class="section-title">Mehr als ein Shop – <br class="about-bridge__break" />ein Familien&shy;unternehmen seit 2013</h2>
         <p class="about-bridge__lead">
           Metzler ist ein Familienunternehmen, gegründet von Denis Metzler. Heute sorgen
           165 Mitarbeitende dafür, dass Qualität und Personalisierung in jedem Detail spürbar

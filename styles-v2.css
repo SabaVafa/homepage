@@ -1199,19 +1199,28 @@ h1, h2, h3, h4, h5, h6, p { margin: 0; }
    Amount uses the heading scale (24 desktop, 20 below 1024) so the
    headline stays the largest line. No card, no accent bar. */
 .hero-banner__offer {
-  margin-top: var(--sp-8);
-  /* Anchored buy row: a hairline spanning the CTA row's width, then price
-     + legal note on one baseline — reads as one unit with the buttons
-     instead of a stray line floating in the gap. */
+  /* Same visible gap above and below the card (24px; 20px on phones).
+     The body's tall line-height already adds ~6px under its last line,
+     so the top margin is 6px less than the gap to the CTAs. */
+  margin-top: calc(var(--sp-6) - 6px);
+  /* Info card — same treatment as the jury-quote card in the live shop's
+     XDM10 award banner (.xdm__quote): faint white fill, thin left rule,
+     right corners rounded. Main line = price row, caption under it =
+     "Im Bild · …" (mirrors "Begründung der Jury · Red Dot 2026"). */
+  box-sizing: border-box;
   max-width: 720px;              /* = .hero-banner__ctas */
-  padding-top: var(--sp-3);      /* 12 — the "Im Bild" caption opens the row */
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 0.875rem 1.25rem;     /* live: 14px 20px */
+  background: rgba(255, 255, 255, 0.04);
+  border-left: 0.1rem solid rgba(255, 255, 255, 0.35);
+  border-radius: 0 0.5rem 0.5rem 0;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   column-gap: var(--sp-4);
-  row-gap: var(--sp-1);
+  row-gap: var(--sp-2);
 }
+.hero-banner__price      { order: 1; }
+.hero-banner__price-note { order: 2; }
 /* "Im Bild: …" — names the pictured variant the price belongs to (the
    headline speaks about the whole XDM10 family). Own line directly under
    the hairline, left edge = price edge, so it reads as the caption of the
@@ -1219,14 +1228,20 @@ h1, h2, h3, h4, h5, h6, p { margin: 0; }
    regular, graphite-300 ≈ 14:1 on the banner); the amount stays the
    focal number. */
 .hero-banner__pictured {
+  order: 3;                      /* caption under the price row, like the cite */
   flex-basis: 100%;
   /* No intrinsic width: the caption must not widen the shrink-to-fit copy
      column (on tablet that would stretch the CTA row into the reddot). */
   contain: inline-size;
   margin: 0;
-  font-size: var(--text-body-sm);
-  line-height: 1.5;
-  color: var(--graphite-300);
+  /* = live cite: bold caps, wide tracking, muted. 50% white (live 45%)
+     so the small caps clear WCAG AA on the dark banner. */
+  font-size: var(--text-caption);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
 }
 .hero-banner__price {
   margin: 0;
@@ -1300,13 +1315,9 @@ h1, h2, h3, h4, h5, h6, p { margin: 0; }
   line-height: 1.5;
   color: var(--graphite-300);
 }
-/* Price and primary CTA read as one unit: tighter gap than the
-   regular body → CTA rhythm (overrides the breakpoint margins below). */
-.hero-banner__offer + .hero-banner__ctas { margin-top: var(--sp-5); }
-@media (min-width: 1440px) {
-  .hero-banner__offer { margin-top: var(--sp-10); }
-  .hero-banner__offer + .hero-banner__ctas { margin-top: var(--sp-6); }
-}
+/* Card → CTAs: same 24px as body → card (overrides the breakpoint
+   margins below). */
+.hero-banner__offer + .hero-banner__ctas { margin-top: var(--sp-6); }
 @media (max-width: 1023px) {
   .hero-banner__price-amount { font-size: var(--text-h3); }
 }
@@ -1399,7 +1410,9 @@ h1, h2, h3, h4, h5, h6, p { margin: 0; }
     margin-top: var(--sp-5);
   }
   .hero-banner__ctas { grid-template-columns: 1fr; max-width: none; }
-  .hero-banner__offer { max-width: none; margin-top: var(--sp-6); }
+  .hero-banner__offer { max-width: none; margin-top: calc(var(--sp-5) - 6px); padding: var(--sp-3) var(--sp-4); }
+  .hero-banner__offer + .hero-banner__ctas { margin-top: var(--sp-5); }
+  .hero-banner__pictured { letter-spacing: 0.08em; }   /* caption fits one line at 390 */
   .hero-banner__poster {
     height: 100%;
     width: 100%;
@@ -2094,7 +2107,8 @@ h1, h2, h3, h4, h5, h6, p { margin: 0; }
 /* Stack image over copy on tablet/mobile — same breakpoint as the
    other split sections. */
 @media (max-width: 900px) {
-  .about-bridge__grid { grid-template-columns: 1fr; gap: var(--sp-8); }
+  /* minmax(0,1fr): a long word can never push the column past the screen */
+  .about-bridge__grid { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); }
   .about-bridge__media { aspect-ratio: 16 / 10; }
   .about-bridge__lead { max-width: none; }
 }
