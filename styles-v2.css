@@ -1149,6 +1149,9 @@ h1, h2, h3, h4, h5, h6, p { margin: 0; }
   margin-top: var(--sp-5);
   flex-wrap: wrap;
 }
+/* Badges (Powered by Hikvision · Designed in Germany) hidden for now —
+   markup kept in index.html; delete this rule to show them again. */
+.hero-banner .hero-banner__chips { display: none; }
 .hero-chip {
   display: inline-flex;
   align-items: center;
@@ -1185,6 +1188,105 @@ h1, h2, h3, h4, h5, h6, p { margin: 0; }
   color: rgba(255, 255, 255, 0.85);
   max-width: 80ch;
   min-height: 3.5em;
+}
+
+/* Offer — "ab" price + legal note, directly above the CTAs.
+   Type follows the kit PriceCard (label 16 / regular, amount bold,
+   tabular figures, note 14 / 1.5), inverted for the dark banner.
+   Amount uses the heading scale (24 desktop, 20 below 1024) so the
+   headline stays the largest line. No card, no accent bar. */
+.hero-banner__offer {
+  margin-top: var(--sp-8);
+  /* Anchored buy row: a hairline spanning the CTA row's width, then price
+     + legal note on one baseline — reads as one unit with the buttons
+     instead of a stray line floating in the gap. */
+  max-width: 720px;              /* = .hero-banner__ctas */
+  padding-top: var(--sp-5);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--sp-4);
+  row-gap: var(--sp-1);
+}
+.hero-banner__price {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.375rem;
+  line-height: 1.2;
+  color: var(--white);
+}
+.hero-banner__price-from {
+  font-size: var(--text-body);
+  font-weight: 400;
+}
+.hero-banner__price-amount {
+  font-size: var(--text-h2);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* Product rating — directly under the headline, above the chips:
+   product name → rating → badges → … → price → button (standard PDP
+   order). A tight 12px gap ties it to the name.
+   Stars, score, count as on the PDP; 4,5 → fifth star clipped at half. */
+.hero-banner__rating {
+  margin: var(--sp-3) 0 0;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  font-size: var(--text-h4);        /* 18px */
+  line-height: 1.2;
+  color: var(--white);
+}
+/* Maximised rating (badges are hidden, so it carries the row under the
+   headline): 24px stars, 18px score — clearly below the 43px headline.
+   Tablet + phones step down with the ~24px headline (see ≤1023px). */
+.hero-banner__stars { display: block; flex: none; width: 115px; height: 24px; }
+@media (max-width: 1023px) {
+  .hero-banner__rating { font-size: var(--text-body); gap: var(--sp-2); }
+  .hero-banner__stars { width: 96px; height: 20px; }
+}
+.hero-banner__stars-empty { fill: rgba(255, 255, 255, 0.28); }
+.hero-banner__stars-full { fill: #F5C25A; }   /* same gold as the page's review stars */
+.hero-banner__rating-score { font-weight: 700; }
+.hero-banner__rating-count { color: var(--graphite-300); }
+
+/* Original price, struck through, after the sale price (as on the PDP) */
+.hero-banner__price-was {
+  font-size: var(--text-body);
+  font-weight: 400;
+  color: var(--graphite-500);
+  text-decoration-thickness: 1px;
+  white-space: nowrap;
+}
+/* Screen-reader-only text ("statt") for the struck price */
+.hero-banner__vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.hero-banner__price-note {
+  margin: 0;
+  font-size: var(--text-body-sm);
+  line-height: 1.5;
+  color: var(--graphite-300);
+}
+/* Price and primary CTA read as one unit: tighter gap than the
+   regular body → CTA rhythm (overrides the breakpoint margins below). */
+.hero-banner__offer + .hero-banner__ctas { margin-top: var(--sp-5); }
+@media (min-width: 1440px) {
+  .hero-banner__offer { margin-top: var(--sp-10); }
+  .hero-banner__offer + .hero-banner__ctas { margin-top: var(--sp-6); }
+}
+@media (max-width: 1023px) {
+  .hero-banner__price-amount { font-size: var(--text-h3); }
 }
 
 .hero-banner__ctas {
@@ -1267,6 +1369,7 @@ h1, h2, h3, h4, h5, h6, p { margin: 0; }
     margin-top: var(--sp-5);
   }
   .hero-banner__ctas { grid-template-columns: 1fr; max-width: none; }
+  .hero-banner__offer { max-width: none; }
   .hero-banner__poster {
     height: 100%;
     width: 100%;
@@ -2782,6 +2885,7 @@ h1, h2, h3, h4, h5, h6, p { margin: 0; }
   .hero-banner__title { max-width: 30ch; font-size: clamp(1.5rem, 2.6vw, 1.875rem); }
   .hero-banner__body { max-width: 56ch; font-size: var(--text-body-sm); }
   .hero-banner__ctas { max-width: 560px; }
+  .hero-banner__offer { max-width: 560px; }
   /* Reddot award — sized to read as a credibility anchor without
      competing with the device. Inset slightly so the badge text
      ("reddot winner 2026") isn't clipped at the viewport edge. */
