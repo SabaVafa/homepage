@@ -584,26 +584,41 @@
 </section>
 
 <!-- ===== WHY METZLER ===== -->
+<!-- "Name plate" band: the section is one anthracite plate on the grey
+     band, like the engraved Briefkastenschild. Title + link left, the four
+     reasons as a 2×2 split by a brushed-steel hairline cross, proof line in
+     light teal. Copy from the "Warum Metzler?" page (Vorteile + FAQ). -->
 <section class="why section" aria-label="Warum Metzler">
   <div class="container">
-    <div class="why__head">
-      <p class="eyebrow">Warum Metzler</p>
-      <h2 class="section-title">Drei Gründe, die überzeugen</h2>
-      <p class="section-sub">Individuell gefertigt, präzise konstruiert, sicher vernetzt – seit 2013.</p>
-    </div>
-    <div class="why__grid">
-      <div class="why__item">
-        <h3>So einzigartig wie Ihr Zuhause</h3>
-        <p>Sie gestalten Ihr Produkt nach Ihren Wünschen – Farbe, Gravur und Zubehör wählen Sie selbst. So entsteht das perfekte Stück für Ihren Eingang, abgestimmt auf Ihr Zuhause.</p>
-      </div>
-      <div class="why__item">
-        <h3>Handwerk bis ins Detail</h3>
-        <p>Über 500 eingetragene Designs entstammen unserer eigenen Konstruktionsabteilung. Unsere Ingenieure entwickeln die Produkte stetig weiter und nehmen das Feedback unserer Kunden ernst – damit jedes Detail im Alltag überzeugt.</p>
-      </div>
-      <div class="why__item">
-        <h3>Ihren Eingang im Blick</h3>
-        <p>Sehen Sie jederzeit, wer vor Ihrer Tür steht – live auf dem Smartphone, zu Hause wie unterwegs. Scharfes HD-Bild mit Weitwinkel und Nachtsicht, ganz ohne Abo und über Ihre vorhandene 2-Draht-Leitung.</p>
-      </div>
+    <div class="why__plate">
+      <header class="why__head">
+        <p class="eyebrow why__eyebrow">Warum Metzler</p>
+        <h2 class="why__title">Spezialist für den Eingangsbereich</h2>
+        <!-- TODO: href → "Warum Metzler?" page once its URL is final -->
+        <a class="tlink why__link" href="#">Alle Vorteile ansehen <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      </header>
+      <ul class="why__list" role="list">
+        <li class="why__item">
+          <h3 class="why__item-title">Gravur nach Ihrem Wunsch</h3>
+          <p class="why__text">Farbe, Text und Schrift wählen – mit 3D&#8209;Vorschau.</p>
+          <p class="why__proof">Graviert erst nach Freigabe</p>
+        </li>
+        <li class="why__item">
+          <h3 class="why__item-title">Jeder Schritt geprüft</h3>
+          <p class="why__text">In Reutlingen entwickelt, graviert, endmontiert und geprüft.</p>
+          <p class="why__proof">Vier-Augen-Prinzip</p>
+        </li>
+        <li class="why__item">
+          <h3 class="why__item-title">Ihren Eingang im Blick</h3>
+          <p class="why__text">Mit der kostenlosen App live sehen, wer vor Ihrer Tür steht.</p>
+          <p class="why__proof">App ohne Abo</p>
+        </li>
+        <li class="why__item">
+          <h3 class="why__item-title">Persönlich beraten</h3>
+          <p class="why__text">Per Telefon und E-Mail – dazu Partner für Türsprechanlagen.</p>
+          <p class="why__proof">Partnerbetriebe</p>
+        </li>
+      </ul>
     </div>
   </div>
 </section>
@@ -1145,6 +1160,19 @@
       });
     }, { threshold: 0.35 });
     obs.observe(rail);
+  })();
+
+  // Why Metzler: one slow light sweep across the name plate the first time
+  // it comes into view (the CSS animation only exists without reduced motion)
+  (function(){
+    var plate = document.querySelector('.why__plate');
+    if (!plate || !('IntersectionObserver' in window)) return;
+    var obs = new IntersectionObserver(function(entries){
+      if (!entries[0].isIntersecting) return;
+      plate.classList.add('is-lit');
+      obs.disconnect();
+    }, { threshold: 0.4 });
+    obs.observe(plate);
   })();
 
   // Footer accordions: collapsed on mobile, expanded on tablet+.
