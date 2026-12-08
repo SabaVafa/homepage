@@ -1748,7 +1748,10 @@ h1, h2, h3, h4, h5, h6, p { margin: 0; }
   display: flex;
   align-items: center;
   gap: var(--sp-3);
-  margin-top: var(--sp-2);
+  /* pinned to the bottom of the cell: both proofs in a row share one
+     baseline even when the descriptions differ in length */
+  margin-top: auto;
+  padding-top: var(--sp-2);
   font-size: var(--text-caption);
   font-weight: 700;
   line-height: 1.4;
