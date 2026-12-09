@@ -2249,6 +2249,16 @@ h1, h2, h3, h4, h5, h6, p { margin: 0; }
   height: 100%;
   object-fit: cover;
 }
+/* Side-by-side layout: the photo takes exactly the text block's height
+   (eyebrow → buttons) and is cropped to fill, instead of setting its own
+   5:4 height. Taken out of flow so only the copy defines the row. */
+@media (min-width: 901px) {
+  .about-bridge__grid { align-items: stretch; }
+  .about-bridge__media { position: relative; aspect-ratio: auto; }
+  /* crop focus left of centre so the facade logo and the glass entrance
+     both stay in frame when the box gets narrow (≈920–1180px) */
+  .about-bridge__media img { position: absolute; inset: 0; object-position: 38% 50%; }
+}
 /* Title capped to 26ch to match the Awards title's max text width. */
 .about-bridge .section-title { max-width: 26ch; }
 .about-bridge__lead {
@@ -2270,7 +2280,9 @@ h1, h2, h3, h4, h5, h6, p { margin: 0; }
 /* Buttons split the full width of the text column (equal halves). */
 .about-bridge__ctas .btn {
   flex: 1 1 0;
-  min-width: 0;
+  /* never narrower than the label: in a tight column the second button
+     wraps to its own row instead of clipping its text */
+  min-width: max-content;
   justify-content: center;
   padding-inline: var(--sp-8);
 }
